@@ -1,0 +1,275 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Un pequeño refugio 💜</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #eee4fa, #d9c6ef, #f7efff);
+  font-family: Georgia, serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  color: #72538e;
+}
+
+/* Huellitas de gatitos */
+
+.paw {
+  position: fixed;
+  font-size: 25px;
+  opacity: 0.25;
+  pointer-events: none;
+}
+
+.p1 { top: 10%; left: 12%; transform: rotate(-25deg); }
+.p2 { top: 22%; right: 12%; transform: rotate(20deg); }
+.p3 { bottom: 18%; left: 10%; transform: rotate(15deg); }
+.p4 { bottom: 10%; right: 15%; transform: rotate(-20deg); }
+.p5 { top: 48%; left: 4%; }
+.p6 { top: 65%; right: 5%; }
+
+/* Contenido principal */
+
+.container {
+  text-align: center;
+  width: 90%;
+  max-width: 420px;
+  padding: 25px;
+  position: relative;
+}
+
+h1 {
+  font-size: 29px;
+  font-weight: normal;
+  line-height: 1.4;
+  color: #77549d;
+  margin-bottom: 12px;
+}
+
+.subtitle {
+  font-size: 14px;
+  color: #967bb5;
+  margin-bottom: 55px;
+}
+
+/* Sobre */
+
+.envelope {
+  position: relative;
+  width: 260px;
+  height: 165px;
+  margin: 0 auto;
+  cursor: pointer;
+  perspective: 800px;
+  isolation: isolate;
+}
+
+.envelope-back {
+  position: absolute;
+  inset: 0;
+  background: #b99bdc;
+  border-radius: 5px;
+  z-index: 1;
+}
+
+/* Carta */
+
+.letter {
+  position: absolute;
+  width: 88%;
+  height: 135px;
+  left: 6%;
+  bottom: 8px;
+  background: #fffaff;
+  border: 1px solid #eadcf8;
+  border-radius: 8px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 30px;
+  color: #9b72c5;
+  font-weight: bold;
+  box-shadow: 0 4px 12px rgba(100, 70, 130, 0.15);
+  transition: transform 0.8s ease;
+  z-index: 2;
+}
+
+/* Parte frontal del sobre */
+
+.front {
+  position: absolute;
+  inset: 0;
+  background: #cbb3e8;
+  clip-path: polygon(
+    0 0,
+    50% 58%,
+    100% 0,
+    100% 100%,
+    0 100%
+  );
+  z-index: 3;
+}
+
+/* Solapa */
+
+.flap {
+  position: absolute;
+  top: 0;
+  width: 100%;
+  height: 95px;
+  background: #a987d0;
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  transform-origin: top;
+  transition: transform 0.7s ease;
+  z-index: 4;
+}
+
+/* Corazón */
+
+.seal {
+  position: absolute;
+  z-index: 5;
+  top: 66px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 27px;
+  transition: opacity 0.3s;
+}
+
+/* Animación al abrir */
+
+.envelope.open .flap {
+  transform: rotateX(180deg);
+  z-index: 1;
+}
+
+.envelope.open .letter {
+  transform: translateY(-145px);
+  z-index: 6;
+  transition-delay: 0.3s;
+}
+
+.envelope.open .front {
+  z-index: 3;
+}
+
+.envelope.open .seal {
+  opacity: 0;
+}
+
+/* Instrucción */
+
+.hint {
+  margin-top: 45px;
+  font-size: 13px;
+  color: #8d70ac;
+}
+
+/* Marca de agua */
+
+.watermark {
+  position: fixed;
+  bottom: 20px;
+  width: 100%;
+  text-align: center;
+  font-size: 12px;
+  letter-spacing: 1px;
+  color: #987db8;
+  padding: 0 10px;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- Huellitas -->
+
+<div class="paw p1">🐾</div>
+<div class="paw p2">🐾</div>
+<div class="paw p3">🐾</div>
+<div class="paw p4">🐾</div>
+<div class="paw p5">🐾</div>
+<div class="paw p6">🐾</div>
+
+<!-- Página -->
+
+<main class="container">
+
+<h1>Ven aquí siempre que lo necesites</h1>
+
+<p class="subtitle">
+Un pequeño lugar al que siempre puedes volver ♡
+</p>
+
+<!-- Sobre interactivo -->
+
+<div
+  class="envelope"
+  id="envelope"
+  onclick="openLetter()"
+>
+
+  <div class="envelope-back"></div>
+
+  <div class="letter">
+    Te amo ♡
+  </div>
+
+  <div class="front"></div>
+
+  <div class="flap"></div>
+
+  <div class="seal">♥</div>
+
+</div>
+
+<p class="hint" id="hint">
+Toca el sobre para descubrir tu mensaje
+</p>
+
+</main>
+
+<!-- Firma -->
+
+<div class="watermark">
+de Haruki para Nathanael ♡
+</div>
+
+<script>
+
+function openLetter() {
+
+  const envelope = document.getElementById("envelope");
+  const hint = document.getElementById("hint");
+
+  envelope.classList.toggle("open");
+
+  if (envelope.classList.contains("open")) {
+
+    hint.textContent = "Un recordatorio para ti ♡";
+
+  } else {
+
+    hint.textContent =
+    "Toca el sobre para descubrir tu mensaje";
+
+  }
+
+}
+
+</script>
+
+</body>
+</html>
